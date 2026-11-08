@@ -4,10 +4,20 @@
  */
 package com.mycompany.sistemkasirinventarisumkm;
 
-/**
- *
- * @author farel akbar
- */
-public class Kasir {
-    
+import java.io.Serializable;
+
+// Inheritance: Kasir mewarisi sifat class Pengguna
+public class Kasir extends Pengguna implements Serializable {
+    private String shiftKerja;
+
+    public Kasir(String nama, String shiftKerja) {
+        super(nama); // Memanggil constructor Pengguna
+        this.shiftKerja = shiftKerja;
+    }
+
+    // Overriding method dari class Pengguna
+    @Override
+    public void tampilkanRole() {
+        System.out.println("Role: Kasir UMKM (Shift: " + shiftKerja + ")");
+    }
 }

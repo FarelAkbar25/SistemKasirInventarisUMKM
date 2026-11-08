@@ -4,10 +4,27 @@
  */
 package com.mycompany.sistemkasirinventarisumkm;
 
-/**
- *
- * @author farel akbar
- */
-public class Barang {
+import java.io.Serializable;
+
+public class Barang implements Serializable {
+    // Encapsulation
+    private String namaBarang;
+    private int harga;
+    private int stok;
+
+    public Barang(String namaBarang, int harga, int stok) {
+        this.namaBarang = namaBarang;
+        this.harga = harga;
+        this.stok = stok;
+    }
+
+    // Getter dan Setter
+    public String getNamaBarang() { return namaBarang; }
+    public void setNamaBarang(String namaBarang) { this.namaBarang = namaBarang; }
     
+    public int getHarga() { return harga; }
+    public void setHarga(int harga) { this.harga = harga; }
+    
+    public int getStok() { return stok; }
+    public void setStok(int stok) { this.stok = stok; }
 }
