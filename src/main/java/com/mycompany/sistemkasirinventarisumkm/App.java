@@ -10,13 +10,13 @@ public class App {
     static final String FILE_NAME = "data_inventaris.dat";
 
     public static void main(String[] args) {
-        // Class Scanner untuk menerima input user (Kriteria 1)
+        // Class Scanner untuk menerima input user
         Scanner input = new Scanner(System.in);
         
         // Membangkitkan data dari file saat aplikasi dijalankan (Deserialization)
         ArrayList<Barang> daftarBarang = muatData(); 
         
-        // Instansiasi Object (Kriteria 2)
+        // Instansiasi Object Admin
         Admin admin = new Admin("Farel Akbar", "ADM-01");
         
         System.out.println("========================================");
@@ -26,7 +26,7 @@ public class App {
         
         boolean berjalan = true;
         
-        // Control Flow: Perulangan (Kriteria 1)
+        // Control Flow: Perulangan Menu
         while (berjalan) {
             System.out.println("\n--- Sistem Kasir & Inventaris UMKM ---");
             System.out.println("1. Tambah Stok Barang Baru");
@@ -38,7 +38,7 @@ public class App {
             int pilihan = input.nextInt();
             input.nextLine(); // Membersihkan sisa input (newline)
             
-            // Control Flow: Percabangan (Kriteria 1)
+            // Control Flow: Percabangan
             switch (pilihan) {
                 case 1:
                     System.out.print("Masukkan Nama Barang: ");
@@ -63,7 +63,7 @@ public class App {
                             System.out.println((i + 1) + ". " + b.getNamaBarang() + " | Rp" + b.getHarga() + " | Stok: " + b.getStok());
                         }
                     }
-                    break;
+                    break; // Diperbaiki dari "k;"
                     
                 case 3:
                     System.out.println("\n--- Menu Kasir ---");
@@ -82,9 +82,11 @@ public class App {
                                 // Mengurangi stok barang setelah terjual
                                 b.setStok(b.getStok() - jumlah); 
                                 int total = b.getHarga() * jumlah;
+                                
                                 // Memanggil class Transaksi untuk mencetak struk
                                 Transaksi.cetakStruk(b, jumlah, total);
-                                System.out.println(">> Sisa stok gudang: " + b.getStok());
+                                
+                                System.out.println(">> Sisa stok " + b.getNamaBarang() + " di inventaris: " + b.getStok());
                             } else {
                                 System.out.println(">> Gagal! Stok tidak mencukupi.");
                             }
@@ -99,7 +101,7 @@ public class App {
                     simpanData(daftarBarang);
                     System.out.println(">> Data inventaris berhasil disimpan.");
                     System.out.println(">> Keluar dari sistem...");
-                    berjalan = false; // Menghentikan perulangan
+                    berjalan = false; 
                     break;
                     
                 default:
@@ -109,7 +111,7 @@ public class App {
         input.close();
     }
 
-    // Method Object Serialization (Membekukan data array ke Harddisk)
+    // Method Object Serialization (Membekukan data ke Harddisk)
     public static void simpanData(ArrayList<Barang> daftar) {
         try {
             FileOutputStream fileKeluar = new FileOutputStream(FILE_NAME);
@@ -130,7 +132,7 @@ public class App {
             daftar = (ArrayList<Barang>) mesinPembangkit.readObject();
             mesinPembangkit.close();
         } catch (Exception e) {
-            System.out.println(">> File log belum ada, membuat database inventaris baru...");
+            System.out.println(">> File data belum ada, membuat database inventaris baru...");
         }
         return daftar;
     }
