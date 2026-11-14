@@ -4,20 +4,30 @@
  */
 package com.mycompany.sistemkasirinventarisumkm;
 
+import java.util.Locale;
+
 public class Transaksi {
     
-    // Method khusus untuk memproses dan mencetak struk
+    // Format angka menjadi Rupiah (contoh: 10000 -> Rp 10.000)
+    public static String formatRupiah(int nominal) {
+        return "Rp " + String.format(Locale.US, "%,d", nominal).replace(',', '.');
+    }
+
+    // Metode lama (tetap disimpan untuk kompatibilitas base code)
     public static void cetakStruk(Barang barang, int jumlahBeli, int totalHarga) {
-        System.out.println("\n==================================");
-        System.out.println("      STRUK PEMBELIAN UMKM        ");
-        System.out.println("==================================");
-        System.out.println("Nama Barang : " + barang.getNamaBarang());
-        System.out.println("Harga Satuan: Rp" + barang.getHarga());
-        System.out.println("Jumlah Beli : " + jumlahBeli + " pcs");
-        System.out.println("----------------------------------");
-        System.out.println("TOTAL BAYAR : Rp" + totalHarga);
-        System.out.println("==================================");
-        System.out.println("   Terima Kasih Telah Berbelanja  ");
-        System.out.println("==================================\n");
+        System.out.println(buatTeksStruk(barang, jumlahBeli, totalHarga));
+    }
+
+    // Metode teks struk yang sudah dirapikan
+    public static String buatTeksStruk(Barang barang, int jumlahBeli, int totalHarga) {
+        return "STRUK PEMBELIAN UMKM\n"
+             + "----------------------------------\n"
+             + "Nama Barang  : " + barang.getNamaBarang() + "\n"
+             + "Harga Satuan : " + formatRupiah(barang.getHarga()) + "\n"
+             + "Jumlah Beli  : " + jumlahBeli + " pcs\n"
+             + "----------------------------------\n"
+             + "TOTAL BAYAR  : " + formatRupiah(totalHarga) + "\n"
+             + "----------------------------------\n"
+             + "Terima Kasih Telah Berbelanja";
     }
 }
