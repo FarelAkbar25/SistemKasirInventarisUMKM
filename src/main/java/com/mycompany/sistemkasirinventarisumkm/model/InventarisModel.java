@@ -100,6 +100,26 @@ public class InventarisModel {
     }
 
     /**
+     * Menghapus barang dari daftar inventaris berdasarkan nomor urut lalu memperbarui file CSV.
+     *
+     * @param nomorUrut nomor urut barang pada daftar (mulai dari 1)
+     * @return objek Barang yang berhasil dihapus
+     * @throws IllegalArgumentException jika inventaris kosong atau nomor urut tidak valid
+     */
+    public Barang hapusBarang(int nomorUrut) {
+        if (daftarBarang.isEmpty()) {
+            throw new IllegalArgumentException("Inventaris masih kosong. Tidak ada barang yang dapat dihapus!");
+        }
+        if (nomorUrut < 1 || nomorUrut > daftarBarang.size()) {
+            throw new IllegalArgumentException("Nomor urut barang yang akan dihapus tidak valid!");
+        }
+
+        Barang barangDihapus = daftarBarang.remove(nomorUrut - 1);
+        simpanInventaris();
+        return barangDihapus;
+    }
+
+    /**
      * Memvalidasi ketersediaan barang, jumlah pembelian, dan batas nominal transaksi.
      *
      * @param nomorUrut  nomor urut barang pada daftar (mulai dari 1)

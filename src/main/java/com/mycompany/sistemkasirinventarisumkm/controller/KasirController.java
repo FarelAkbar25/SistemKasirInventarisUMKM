@@ -7,8 +7,10 @@ import com.mycompany.sistemkasirinventarisumkm.model.RiwayatTransaksi;
 import com.mycompany.sistemkasirinventarisumkm.model.Transaksi;
 import com.mycompany.sistemkasirinventarisumkm.view.KasirView;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 /**
  * Kelas Controller pada pola arsitektur MVC yang menghubungkan interaksi pengguna
@@ -47,6 +49,7 @@ public class KasirController {
 
     private void pasangEventHandler() {
         view.getBtnTambahBarang().setOnAction(e -> tanganiTambahBarang());
+        view.getBtnHapusBarang().setOnAction(e -> tanganiHapusBarang());
         view.getBtnProsesTransaksi().setOnAction(e -> tanganiProsesTransaksi());
 
         view.getTabelStok().getSelectionModel().selectedIndexProperty().addListener((obs, lama, baru) -> {
@@ -139,6 +142,34 @@ public class KasirController {
                     "Kolom Harga dan Jumlah Stok hanya boleh diisi dengan angka bulat!");
         } catch (IllegalArgumentException ex) {
             view.tampilkanAlert(Alert.AlertType.WARNING, "Validasi Batas Input", ex.getMessage());
+        }
+    }
+
+    private void tanganiHapusBarang() {
+        int indeksTerpilih = view.getTabelInventaris().getSelectionModel().getSelectedIndex();
+        if (indeksTerpilih < 0) {
+            view.tampilkanAlert(Alert.AlertType.WARNING, "Belum Ada Barang Dipilih",
+                    "Silakan klik salah satu baris barang pada tabel Daftar Stok terlebih dahulu!");
+            return;
+        }
+
+        Barang barangTerpilih = model.getDaftarBarang().get(indeksTerpilih);
+        Alert konfirmasi = new Alert(Alert.AlertType.CONFIRMATION);
+        konfirmasi.setTitle("Konfirmasi Hapus Barang");
+        konfirmasi.setHeaderText(null);
+        konfirmasi.setContentText("Apakah Anda yakin ingin menghapus '"
+                + barangTerpilih.getNamaBarang() + "' dari inventaris?");
+
+        Optional<ButtonType> hasil = konfirmasi.showAndWait();
+        if (hasil.isPresent() && hasil.get() == ButtonType.OK) {
+            try {
+                Barang terhapus = model.hapusBarang(indeksTerpilih + 1);
+                muatTampilanAwal();
+                view.tampilkanAlert(Alert.AlertType.INFORMATION, "Berhasil Dihapus",
+                        "Barang '" + terhapus.getNamaBarang() + "' telah dihapus dari inventaris.");
+            } catch (IllegalArgumentException ex) {
+                view.tampilkanAlert(Alert.AlertType.WARNING, "Gagal Menghapus", ex.getMessage());
+            }
         }
     }
 

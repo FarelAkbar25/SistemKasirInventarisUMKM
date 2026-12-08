@@ -44,6 +44,7 @@ public class KasirView {
     private final TextField txtStokBarang;
     private final Button btnTambahBarang;
     private final TableView<Barang> tabelInventaris;
+    private final Button btnHapusBarang;
 
     // Komponen Tab 3: Riwayat Penjualan
     private final DatePicker dpFilterTanggal;
@@ -80,7 +81,7 @@ public class KasirView {
         headerBox.setStyle("-fx-background-color: #1e3a8a;");
 
         // --- TAB 1: TRANSAKSI KASIR ---
-        Label lblDaftarStok = new Label("Daftar Menu & Stok Tersedia");
+        Label lblDaftarStok = new Label("Daftar Menu & Stok Tersedia (Klik baris untuk memilih nomor)");
         lblDaftarStok.setFont(Font.font("System", FontWeight.BOLD, 13));
 
         tabelStok = buatTabelBarang("Menu & stok barang masih kosong. Tambahkan di tab Manajemen Inventaris.");
@@ -187,9 +188,15 @@ public class KasirView {
         lblDaftarInventaris.setFont(Font.font("System", FontWeight.BOLD, 14));
 
         tabelInventaris = buatTabelBarang("Belum ada barang yang terdaftar di inventaris.");
-        tabelInventaris.setPrefHeight(265);
+        tabelInventaris.setPrefHeight(215);
 
-        VBox panelDaftarInventaris = new VBox(10, lblDaftarInventaris, new Separator(), tabelInventaris);
+        Label hintHapus = buatLabelPetunjuk("Klik baris barang pada tabel di atas lalu tekan tombol di bawah untuk menghapus");
+
+        btnHapusBarang = new Button("Hapus Barang Terpilih");
+        btnHapusBarang.setMaxWidth(Double.MAX_VALUE);
+        btnHapusBarang.setStyle("-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;");
+
+        VBox panelDaftarInventaris = new VBox(8, lblDaftarInventaris, new Separator(), tabelInventaris, hintHapus, btnHapusBarang);
         panelDaftarInventaris.setPadding(new Insets(16));
         panelDaftarInventaris.setPrefWidth(465);
         panelDaftarInventaris.setMaxHeight(Region.USE_PREF_SIZE);
@@ -520,6 +527,14 @@ public class KasirView {
 
     public Button getBtnTambahBarang() {
         return btnTambahBarang;
+    }
+
+    public TableView<Barang> getTabelInventaris() {
+        return tabelInventaris;
+    }
+
+    public Button getBtnHapusBarang() {
+        return btnHapusBarang;
     }
 
     public TableView<Barang> getTabelStok() {
